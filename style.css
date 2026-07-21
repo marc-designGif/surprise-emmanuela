@@ -1,0 +1,439 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffb6d9,#ffd6e8,#fff0f6);
+}
+
+/* ===========================
+   COEURS EN FOND
+=========================== */
+
+#heartsBackground{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+}
+
+#heartsBackground::before{
+    content:"💖 💕 💗 💞 ❤️ 💓 💘";
+    position:absolute;
+    font-size:35px;
+    white-space:pre;
+    line-height:90px;
+    opacity:.15;
+    width:200%;
+    height:200%;
+    animation:floatBackground 35s linear infinite;
+}
+
+@keyframes floatBackground{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-700px);
+}
+
+}
+
+/* ===========================
+   CONTENEUR
+=========================== */
+
+#app{
+    position:relative;
+    z-index:10;
+    width:420px;
+    text-align:center;
+}
+
+.page{
+    display:none;
+    animation:fade .5s;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:scale(.95);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+h1{
+    font-size:46px;
+    color:#ff3f87;
+    margin-bottom:20px;
+    font-family:'Great Vibes',cursive;
+}
+
+p{
+    color:#7a4a61;
+    font-size:18px;
+    margin-bottom:35px;
+}
+
+h2{
+    color:#ff3f87;
+    margin-bottom:35px;
+    font-size:30px;
+}
+
+/* ===========================
+   BOUTONS
+=========================== */
+
+button{
+
+border:none;
+
+cursor:pointer;
+
+padding:16px 34px;
+
+border-radius:50px;
+
+font-size:18px;
+
+font-weight:600;
+
+transition:.3s;
+
+margin:10px;
+
+}
+
+#startBtn,
+#yesBtn,
+#loveBtn{
+
+background:#ff4f93;
+
+color:white;
+
+box-shadow:0 12px 30px rgba(255,80,140,.35);
+
+}
+
+#startBtn:hover,
+#yesBtn:hover,
+#loveBtn:hover{
+
+transform:scale(1.07);
+
+}
+
+#noBtn{
+
+background:white;
+
+color:#ff4f93;
+
+border:2px solid #ff4f93;
+
+position:relative;
+
+z-index:99999;
+
+}/* ===========================
+   ENVELOPPE
+=========================== */
+
+#letterPage{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+#envelope{
+    position:relative;
+    width:340px;
+    height:230px;
+    margin:auto;
+    cursor:pointer;
+    overflow:hidden;
+}
+
+
+.back{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:180px;
+
+    background:#ff7eb5;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 20px 40px rgba(255,0,120,.25);
+
+}
+
+.front{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:180px;
+
+    background:#ff5c9d;
+
+    clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+
+    z-index:5;
+
+}
+
+.flap{
+
+    position:absolute;
+
+    top:50px;
+
+    width:100%;
+
+    height:130px;
+
+    background:#ff95c1;
+
+    clip-path:polygon(0 0,50% 100%,100% 0);
+
+    transform-origin:top;
+
+    transition:1s;
+
+    z-index:6;
+
+}
+
+.letter{
+    position:absolute;
+    left:20px;
+    bottom:20px;
+
+    width:300px;
+    height:165px;
+
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    text-align:center;
+
+    transform:translateY(145px);
+    transition:1.2s;
+
+    z-index:-1;
+}
+
+
+
+#envelope.open .flap{
+    transform: rotateX(180deg);
+
+}
+
+#envelope.open .letter{
+
+    transform:translateY(-240px);
+
+    z-index: 5;
+}
+
+/* ===========================
+   PHOTO
+=========================== */
+
+#photo{
+
+    width:95px;
+
+    height:95px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:4px solid #ff6aa6;
+
+    margin-bottom:10px;
+
+}
+
+/* ===========================
+   MESSAGE
+=========================== */
+
+#message{
+
+    font-size:14px;
+
+    color:#555;
+
+    line-height:1.6;
+
+    margin-top:10px;
+
+    min-height:90px;
+
+}
+
+#loveBtn{
+
+    display:none;
+
+    margin-top:15px;
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:500px){
+
+#app{
+
+width:95%;
+
+}
+
+#envelope{
+
+width:300px;
+
+height:210px;
+
+}
+
+.back,
+.front{
+
+height:160px;
+
+}
+
+.flap{
+
+top:50px;
+
+height:110px;
+
+}
+
+.letter{
+
+width:260px;
+
+left:20px;
+
+height:150px;
+
+}
+
+h1{
+
+font-size:38px;
+
+}
+
+h2{
+
+font-size:24px;
+
+}
+
+button{
+
+font-size:16px;
+
+padding:14px 24px;
+
+}
+
+}.heart{
+
+    position:fixed;
+    animation:none;
+}#letterPage{
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    opacity:0;
+    transform:scale(.8);
+    transition:.8s;
+}
+
+#letterPage.active{
+    display:flex;
+    opacity:1;
+    transform:scale(1);
+}.hidden{
+    display:none !important;
+}#messageBox{
+    width:420px;
+    min-height:450px;
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    margin:auto;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+    color:#444;
+    font-size:22px;
+    line-height:1.8;
+    animation:fadeIn .8s;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}#counter{
+    margin-top:10px;
+    color:#ff4f9b;
+    font-size:18px;
+    font-weight:bold;
+    text-align:center;
+}
